@@ -2,25 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3b0'/%3E%3Cstop offset='1' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='800' text-anchor='middle' fill='%2304141c'%3EB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#06121a">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bidaoui - IPTV Credential Generator</title>
 <style>
   :root {
-    --bg: #0b0b14;
-    --surface: #13132a;
-    --surface2: #1c1c38;
-    --border: rgba(255,255,255,0.08);
-    --border2: rgba(255,255,255,0.14);
-    --text: #f0f0f5;
-    --muted: #8888aa;
-    --accent: #fd0322;
+    --bg: #06121a;
+    --surface: #0d1f2c;
+    --surface2: #132c3d;
+    --border: rgba(120,220,255,0.10);
+    --border2: rgba(120,220,255,0.22);
+    --text: #eaf6fb;
+    --muted: #7fa3b8;
+    --accent: #22d3b0;
+    --accent2: #3b82f6;
     --green: #1D9E75;
-    --blue: #378ADD;
+    --blue: #22d3b0;
     --orange: #D85A30;
-    --radius: 10px;
-    --radius-lg: 14px;
+    --radius: 14px;
+    --radius-lg: 22px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,16 +40,16 @@
   .container { width: 100%; max-width: 580px; align-self: center; padding: 24px 16px 0; }
 
   /* === PAGE HEADER === */
-  .page-header{background:linear-gradient(160deg,#1e0606 0%,var(--surface) 100%);border-top:3px solid var(--accent);overflow:hidden}
+  .page-header{background:radial-gradient(120% 140% at 0% 0%,#0f3a3f 0%,var(--surface) 60%);border-bottom:1px solid var(--border);border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--accent),var(--accent2)) 1;overflow:hidden}
   .ph-identity{display:flex;align-items:center;gap:14px;padding:20px 20px 16px}
-  .ph-icon{width:50px;height:50px;background:linear-gradient(135deg,#3d0808 0%,#fd0322 100%);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 22px rgba(253,3,34,.4);flex-shrink:0}
+  .ph-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 24px rgba(34,211,176,.35);flex-shrink:0}
   .ph-text{flex:1}
   .ph-title{font-size:22px;font-weight:800;letter-spacing:-.4px;color:var(--text);line-height:1.1}
   .ph-sub{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.1px}
   .page-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--border)}
   .pnav-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap;border:1px solid transparent;border-radius:999px;transition:all .18s}
   .pnav-btn:hover{color:var(--text);background:rgba(255,255,255,.03)}
-  .pnav-btn.active{color:var(--accent);border-color:var(--accent);background:rgba(253,3,34,.06)}
+  .pnav-btn.active{color:var(--accent);border-color:var(--accent);background:rgba(34,211,176,.08)}
   @media(max-width:480px){.page-nav{gap:4px;padding:8px}.pnav-btn{padding:6px 9px;font-size:12px;gap:4px}}
 
   .card {
@@ -83,8 +84,8 @@
     outline: none;
     transition: border-color .15s;
   }
-  textarea::placeholder { color: #44445a; }
-  textarea:focus { border-color: rgba(255,255,255,0.25); }
+  textarea::placeholder { color: #3e6275; }
+  textarea:focus { border-color: rgba(34,211,176,0.6); }
 
   .server-row {
     display: flex;
@@ -109,23 +110,24 @@
   .srv:hover { border-color: var(--border2); color: var(--text); }
   .srv .srv-icon { font-size: 18px; display: block; margin-bottom: 4px; }
 
-  .srv.sel-trex   { background: rgba(55,138,221,.12); border-color: rgba(55,138,221,.5); color: #85b7eb; }
+  .srv.sel-trex   { background: rgba(34,211,176,.12); border-color: rgba(34,211,176,.5); color: #5eead4; }
 
   .gen-btn {
     width: 100%;
     margin-top: 20px;
-    padding: 13px;
-    background: var(--accent);
+    padding: 15px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
     border: none;
-    border-radius: var(--radius);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
+    border-radius: 999px;
+    color: #04141c;
+    font-size: 15px;
+    font-weight: 800;
     cursor: pointer;
-    letter-spacing: .01em;
-    transition: opacity .15s, transform .1s;
+    letter-spacing: .02em;
+    box-shadow: 0 8px 28px rgba(34,211,176,.28);
+    transition: transform .15s, box-shadow .15s, filter .15s;
   }
-  .gen-btn:hover { opacity: .88; }
+  .gen-btn:hover { filter: brightness(1.08); box-shadow: 0 10px 34px rgba(59,130,246,.38); transform: translateY(-1px); }
   .gen-btn:active { transform: scale(.98); }
   .gen-btn:disabled { opacity: .35; cursor: not-allowed; }
 
@@ -150,20 +152,20 @@
     font-size: 11px; font-weight: 600; padding: 2px 9px;
     border-radius: 20px; letter-spacing: .04em;
   }
-  .badge-trex   { background: rgba(55,138,221,.2); color: #85b7eb; }
+  .badge-trex   { background: rgba(34,211,176,.18); color: #5eead4; }
 
   .copy-btn {
     display: flex; align-items: center; gap: 5px;
     font-size: 12px; font-weight: 600;
     color: var(--blue);
-    background: rgba(55,138,221,.1);
-    border: 1px solid rgba(55,138,221,.25);
-    border-radius: 6px;
-    padding: 5px 11px;
+    background: rgba(34,211,176,.08);
+    border: 1px solid rgba(34,211,176,.4);
+    border-radius: 999px;
+    padding: 7px 16px;
     cursor: pointer;
     transition: all .15s;
   }
-  .copy-btn:hover { background: rgba(55,138,221,.18); }
+  .copy-btn:hover { background: rgba(34,211,176,.2); }
   .copy-btn.done { color: var(--green); background: rgba(29,158,117,.1); border-color: rgba(29,158,117,.25); }
 
   .out-body {
@@ -173,7 +175,7 @@
     line-height: 1.75;
     white-space: pre-wrap;
     word-break: break-all;
-    color: #c8c8e0;
+    color: #cfe8f2;
     max-height: 440px;
     overflow-y: auto;
   }
@@ -216,7 +218,7 @@
   <div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
       <div class="field-label" style="margin-bottom:0">M3U LINK FROM PANEL</div>
-      <button id="clearBtn" onclick="clearInput()" style="display:none;font-size:11px;font-weight:600;color:#f0997b;background:rgba(216,90,48,.1);border:1px solid rgba(216,90,48,.25);border-radius:6px;padding:4px 10px;cursor:pointer;transition:all .15s">✕ Clear</button>
+      <button id="clearBtn" onclick="clearInput()" style="display:none;font-size:11px;font-weight:600;color:#f0997b;background:rgba(216,90,48,.1);border:1px solid rgba(216,90,48,.25);border-radius:999px;padding:5px 12px;cursor:pointer;transition:all .15s">✕ Clear</button>
     </div>
     <div style="font-size:11px;color:#888;margin-bottom:6px">Paste one or multiple links — one per line</div>
     <textarea id="m3uInput" placeholder="http://panel.example.com/get.php?username=abc123&password=xyz789&type=m3u_plus&output=ts
