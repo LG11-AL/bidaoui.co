@@ -223,12 +223,6 @@
 http://panel.example.com/get.php?username=def456&password=ghi789&type=m3u_plus&output=ts" spellcheck="false" style="min-height:100px"></textarea>
     <div class="err-msg" id="errMsg"></div>
 
-    <div style="margin-top:20px" class="field-label">Server</div>
-    <div class="server-row">
-      <div class="srv sel-trex" id="srv-trex" onclick="pick('trex')">
-        <span class="srv-icon">🔵</span>Trex
-      </div>
-    </div>
 
     <button class="gen-btn" id="genBtn" onclick="generate()" disabled>Generate credentials</button>
   </div>
@@ -261,12 +255,6 @@ const SERVERS = {
 
 // Trex is the only server, so it is selected by default
 let sel = 'trex';
-
-function pick(s) {
-  sel = s;
-  document.getElementById('srv-trex').className = 'srv sel-trex';
-  checkReady();
-}
 
 document.getElementById('m3uInput').addEventListener('input', () => {
   document.getElementById('errMsg').style.display = 'none';
