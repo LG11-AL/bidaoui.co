@@ -224,7 +224,6 @@ http://panel.example.com/get.php?username=def456&password=ghi789&type=m3u_plus&o
     <div class="err-msg" id="errMsg"></div>
 
 
-    <button class="gen-btn" id="genBtn" onclick="generate()" disabled>Generate credentials</button>
   </div>
 
   <div class="out-card" id="outCard">
@@ -259,19 +258,14 @@ let sel = 'trex';
 document.getElementById('m3uInput').addEventListener('input', () => {
   document.getElementById('errMsg').style.display = 'none';
   document.getElementById('clearBtn').style.display = document.getElementById('m3uInput').value ? 'inline-block' : 'none';
-  checkReady();
+  generate();
 });
 
 function clearInput() {
   document.getElementById('m3uInput').value = '';
   document.getElementById('clearBtn').style.display = 'none';
   document.getElementById('errMsg').style.display = 'none';
-  checkReady();
-}
-
-function checkReady() {
-  const val = document.getElementById('m3uInput').value.trim();
-  document.getElementById('genBtn').disabled = !(val && sel);
+  generate();
 }
 
 function parseLink(raw) {
@@ -293,8 +287,7 @@ function generate() {
   // Split by newlines and filter empty lines
   const lines = rawInput.split('\n').map(l => l.trim()).filter(l => l.length > 0);
   if (!lines.length) {
-    err.textContent = 'Please paste at least one M3U link.';
-    err.style.display = 'block';
+    document.getElementById('outCard').style.display = 'none';
     return;
   }
 
@@ -302,6 +295,7 @@ function generate() {
   const parsed = lines.map(l => parseLink(l)).filter(p => p && p.user && p.pass);
 
   if (!parsed.length) {
+    document.getElementById('outCard').style.display = 'none';
     err.textContent = 'Could not read username/password from the link(s). Make sure URLs contain username= and password=.';
     err.style.display = 'block';
     return;
@@ -336,7 +330,6 @@ function generate() {
   const cb = document.getElementById('copyBtn');
   cb.className = 'copy-btn';
   cb.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy';
-  document.getElementById('outCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function copyOut() {
